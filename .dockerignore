@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+*.md
+postman
+coverage
+.idea
+.vscode
+*.log
+Dockerfile
+docker-compose.yml

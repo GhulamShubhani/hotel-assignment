@@ -1,0 +1,281 @@
+{
+  "info": {
+    "_postman_id": "a7c4e2b1-9f3d-4c8a-b2e1-0d5f6a8c91e3",
+    "name": "Hotel Offer Orchestrator",
+    "description": "Collection for testing the Hotel Offer Orchestrator API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get hotels for Delhi",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            }
+          ]
+        },
+        "description": "Aggregates overlapping offers from Supplier A and Supplier B for Delhi."
+      },
+      "response": [
+        {
+          "name": "Success",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=delhi",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "delhi"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Hotels retrieved successfully\",\n  \"data\": [\n    {\n      \"name\": \"Holtin\",\n      \"price\": 5340,\n      \"supplier\": \"Supplier B\",\n      \"commissionPct\": 20\n    },\n    {\n      \"name\": \"ITC Maurya\",\n      \"price\": 9500,\n      \"supplier\": \"Supplier A\",\n      \"commissionPct\": 18\n    },\n    {\n      \"name\": \"Lemon Tree\",\n      \"price\": 4500,\n      \"supplier\": \"Supplier A\",\n      \"commissionPct\": 12\n    },\n    {\n      \"name\": \"Radison\",\n      \"price\": 5900,\n      \"supplier\": \"Supplier A\",\n      \"commissionPct\": 13\n    },\n    {\n      \"name\": \"Shangri-La\",\n      \"price\": 9100,\n      \"supplier\": \"Supplier B\",\n      \"commissionPct\": 17\n    },\n    {\n      \"name\": \"Taj Palace\",\n      \"price\": 8000,\n      \"supplier\": \"Supplier A\",\n      \"commissionPct\": 15\n    },\n    {\n      \"name\": \"The Grand\",\n      \"price\": 7000,\n      \"supplier\": \"Supplier B\",\n      \"commissionPct\": 18\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "Get hotels with min and max price",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=4000&maxPrice=6000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            },
+            {
+              "key": "minPrice",
+              "value": "4000"
+            },
+            {
+              "key": "maxPrice",
+              "value": "6000"
+            }
+          ]
+        },
+        "description": "Filters cached Delhi hotels by price range inside Redis."
+      },
+      "response": []
+    },
+    {
+      "name": "Get hotels with minimum price only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=7000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            },
+            {
+              "key": "minPrice",
+              "value": "7000"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get hotels with maximum price only",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi&maxPrice=5500",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            },
+            {
+              "key": "maxPrice",
+              "value": "5500"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get hotels for city with no results",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=jaipur",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "jaipur"
+            }
+          ]
+        },
+        "description": "Jaipur has no mock supplier data and should return an empty list."
+      },
+      "response": [
+        {
+          "name": "Empty result",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hotels?city=jaipur",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "hotels"],
+              "query": [
+                {
+                  "key": "city",
+                  "value": "jaipur"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"message\": \"Hotels retrieved successfully\",\n  \"data\": []\n}"
+        }
+      ]
+    },
+    {
+      "name": "Invalid city parameter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"]
+        },
+        "description": "Missing city query parameter should return 400."
+      },
+      "response": []
+    },
+    {
+      "name": "Invalid price range",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/hotels?city=delhi&minPrice=8000&maxPrice=3000",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            },
+            {
+              "key": "minPrice",
+              "value": "8000"
+            },
+            {
+              "key": "maxPrice",
+              "value": "3000"
+            }
+          ]
+        },
+        "description": "minPrice greater than maxPrice should return 400."
+      },
+      "response": []
+    },
+    {
+      "name": "Supplier A hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/supplierA/hotels?city=delhi",
+          "host": ["{{baseUrl}}"],
+          "path": ["supplierA", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Supplier B hotels",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/supplierB/hotels?city=delhi",
+          "host": ["{{baseUrl}}"],
+          "path": ["supplierB", "hotels"],
+          "query": [
+            {
+              "key": "city",
+              "value": "delhi"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
